@@ -4,6 +4,7 @@ import logging
 from src.extract import extract_weather_data
 from src.config import LOCATIONS
 from src.transform import transform_weather_data
+from pprint import pprint
 
 
 logger = logging.getLogger(__name__)
@@ -49,8 +50,8 @@ def main():
             print("\nWeather data extracted successfully!")
 
             # print the extracted data in a readable JSON format for verification
-            print("\nExtracted Weather Data:")
-            print(json.dumps(data, indent=4, ensure_ascii=False))
+            # print("\nExtracted Weather Data:")
+            # print(json.dumps(data, indent=4, ensure_ascii=False))
 
         else:
             # log a warning if the extraction process failed and no data was retrieved
@@ -68,7 +69,8 @@ def main():
         )
 
         if(transformed_data):
-            print(transformed_data)
+            # print(transformed_data)
+            pprint(transformed_data)
 
     # log the completion of the ETL process with a timestamp
     logger.info("Weather ETL application finishedy...<")
