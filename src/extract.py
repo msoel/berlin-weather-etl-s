@@ -14,19 +14,6 @@ import requests
 
 API_URL = "https://api.open-meteo.com/v1/forecast"
 
-PARAMS = {
-    "latitude": 52.52,
-    "longitude": 13.405,
-    "current": (
-        "temperature_2m,"
-        "relative_humidity_2m,"
-        "apparent_temperature,"
-        "precipitation,"
-        "weather_code,"
-        "wind_speed_10m"
-    ),
-    "timezone": "Europe/Berlin"
-}
 
 # Project directories to save logs and raw data
 # raw data directory: data/raw
@@ -61,7 +48,21 @@ logger = logging.getLogger(__name__)
 # 3. Extract weather data
 # --------------------------------------------------
 
-def extract_weather_data():
+def extract_weather_data(location):
+
+    PARAMS = {
+        "latitude": location["latitude"],
+        "longitude": location["longitude"],
+        "current": (
+            "temperature_2m,"
+            "relative_humidity_2m,"
+            "apparent_temperature,"
+            "precipitation,"
+            "weather_code,"
+            "wind_speed_10m"
+        ),
+        "timezone": location["timezone"]
+    }
 
     logger.info("Starting weather data extraction...")
 
@@ -105,9 +106,10 @@ def extract_weather_data():
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         
         # making the output file path with timestamp 
-        # filename format: berlin_weather_YYYYMMDD_HHMMSS.json
+        # filename format: cityname_weather_YYYMMDD_HHMMSS.json, like berlin_weather_YYYYMMDD_HHMMSS.json
         # file path: data/raw/berlin_weather_YYYYMMDD_HHMMSS.json
-        output_file = RAW_DATA_DIR / f"berlin_weather_{timestamp}.json"
+        city_name = location["name"].lower().replace(" ", "_")
+        output_file = RAW_DATA_DIR / f"{city_name}_weather_{timestamp}.json"
 
         # Now, Save raw response as JSON in the "data/raw" directory
         with output_file.open("w", encoding="utf-8") as file:
